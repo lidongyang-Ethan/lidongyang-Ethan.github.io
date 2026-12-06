@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Ethan Li — Writing</title>
+  <link>https://dongyang.tech/blog/</link>
+  <description>Notes on building small developer tools.</description>
+  <language>en</language>
+  <item>
+    <title>Your JSON parser is eating the last four digits</title>
+    <link>https://dongyang.tech/blog/json-precision.html</link>
+    <guid>https://dongyang.tech/blog/json-precision.html</guid>
+    <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+    <description>A support ticket I keep seeing from teams that hit it first in production: an order ID comes back from the API, gets stored, gets rendered — and the last four digits are wrong.</description>
+  </item>
+</channel>
+</rss>
