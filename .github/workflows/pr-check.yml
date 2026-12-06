@@ -1,0 +1,40 @@
+name: PR check
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build blog
+        run: node blog/build.js
+
+      - name: Check for unrendered markdown
+        run: |
+          if grep -qE '^\s*(#{1,6}\s|\*\*|```)' blog/*.html 2>/dev/null; then
+            echo "::error::Blog HTML contains raw Markdown — check the post formatting."
+            exit 1
+          fi
+
+      - name: Check posts folder parses
+        run: |
+          count=$(node -e "
+            const fs=require('fs');
+            const files=fs.readdirSync('posts').filter(f=>f.endsWith('.md'));
+            let bad=0;
+            for (const f of files) {
+              if (!/^\d{4}-\d{2}-\d{2}-.+\.md$/.test(f)) { console.log('bad filename:', f); bad++; }
+              if (!/^#\s+.+/m.test(fs.readFileSync('posts/'+f,'utf8'))) { console.log('missing title:', f); bad++; }
+            }
+            console.log(bad);
+          ")
+          echo "有问题的文件数: $count"
+          test "$count" = "0"
